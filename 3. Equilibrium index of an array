@@ -1,0 +1,31 @@
+import java.util.*;
+class Main {
+    public  static int maineq() {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int A[] = new int[n];
+        for(int i= 0;i < n; i++){
+            A[i] = sc.nextInt();
+        }
+        int left= 0,ele= 1,right = 2,leftsum=0,rightsum = 0;
+        for(int i = 0; i<=n - 2; i++){
+            if(left!= -1){
+                leftsum = leftsum + A[left];
+            }
+            for(int j = right; j< n ;j++){
+                rightsum += A[j];
+            }
+            if(rightsum == leftsum){
+                return ele;
+            }
+            left += 1;
+            ele += 1;
+            right= right+1;
+            rightsum = 0;  
+        }
+        return -1;
+    }
+    public static void main(String[] args){
+        System.out.println(maineq());
+    }
+}
